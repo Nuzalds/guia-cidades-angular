@@ -1,59 +1,45 @@
-# AP1B
+# Guia de Cidades
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
+Aplicação web feita com Angular que apresenta um pequeno guia turístico com três cidades: **Rio de Janeiro**, **New York** e **Paris**. Na página inicial há cartões com a foto de cada cidade; ao clicar em um deles (ou nos links do menu), o usuário vê uma página com o nome da cidade, o país, uma foto e uma breve descrição.
 
-## Development server
+Projeto desenvolvido como trabalho de faculdade (AP1B).
 
-To start a local development server, run:
+## Tecnologias
+
+- [Angular](https://angular.dev/) 22
+- TypeScript
+- Vitest (testes unitários)
+
+## Como rodar
+
+Pré-requisitos: Node.js e npm instalados.
 
 ```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Depois, abra o navegador em `http://localhost:4200/`. O aplicativo recarrega automaticamente sempre que um arquivo é alterado.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Como rodar os testes
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
+Os testes unitários usam o Vitest e cobrem os componentes (`App`, `Principal`, `Cidade`) e o serviço de dados das cidades (`CidadeService`).
 
-For end-to-end (e2e) testing, run:
+## Como fazer o build
 
 ```bash
-ng e2e
+ng build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Os arquivos gerados ficam na pasta `dist/`. Por padrão, o build de produção otimiza a aplicação para desempenho.
 
-## Additional Resources
+## Estrutura
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `src/app/principal/` — página inicial, com os cartões das cidades.
+- `src/app/cidade/` — página de detalhes de cada cidade e o `CidadeService`, que concentra os dados das cidades (nome, país, imagem e descrição).
+- `src/app/app-routing-module.ts` — rotas: `/` (início) e `/cidade/:nome` (detalhes da cidade).
+- `public/assets/` — imagens das três cidades.
