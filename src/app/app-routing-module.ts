@@ -1,7 +1,8 @@
 import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { RouterModule, RouteReuseStrategy, Routes } from '@angular/router';
 import { Principal } from './principal/principal';
 import { Cidade } from './cidade/cidade';
+import { NoReuseStrategy } from './no-reuse-strategy';
 
 const routes: Routes = [
   { path: '', component: Principal },
@@ -11,6 +12,7 @@ const routes: Routes = [
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
+  providers: [{ provide: RouteReuseStrategy, useClass: NoReuseStrategy }]
 })
 export class AppRoutingModule { }
